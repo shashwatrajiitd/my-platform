@@ -5,88 +5,39 @@
   "sections": [
     {
       "id": "about_overview",
-      "title": "Professional Summary",
-      "type": "identity",
-      "tags": [
-    "applied-ai",
-    "applied-ai-engineer",
-    "ai-software-engineer",
-    "software-engineer",
-    "genai",
-    "generative-ai",
-    "multi-agent-systems",
-    "autonomous-systems",
-    "ai-platforms",
-    "platform-engineering",
-    "systems",
-    "large-scale-systems",
-    "production-ai",
-    "business-impact",
-    "marketing-ai",
-    "product-ai",
-    "creative-automation",
-    "llm-orchestration",
-    "vision-language-models",
-    "diffusion-models",
-    "stable-diffusion",
-    "lora-finetuning",
-    "computer-vision",
-    "mlops",
-    "backend-engineering",
-    "microservices",
-    "cloud-native",
-    "real-world-ai",
-    "research-to-production",
-    "about",
-    "professional-summary",
-    "career-overview",
-    "current-role",
-    "purplle",
-    "industry-experience",
-    "iit-delhi",
-    "college-education",
-    "mathematics-and-computing",
-    "machine-learning-background",
-    "engineering-leadership-potential"
-  ],
-      "content": "Shashwat is an Applied AI Engineer at Purplle.com (Manash Lifestyle Pvt. Ltd.), where he designs and builds large-scale Generative AI systems that directly drive business growth across marketing and product surfaces. In his role, he focuses on translating cutting-edge AI research into scalable, production-ready platforms adopted by multiple teams across the organization.\n\nAt Purplle, Shashwat is leading the development of an autonomous multi-agent GenAI Creative Automation Platform used for high-volume creative generation across paid marketing channels such as Meta and Google Ads. He owns the end-to-end system design, including ideation agents that generate campaign and creative directions, generation agents that produce high-fidelity creatives using orchestrated LLM, VLM, and diffusion pipelines, and moderation agents that enforce brand compliance using vision-based evaluators. This platform has reduced creative production timelines from weeks to hours, delivered significant cost savings, and enabled an order-of-magnitude increase in creative experimentation velocity.\n\nBeyond marketing use cases, Shashwat is scaling this platform to power L1 app surfaces such as widgets, banners, and recommendation placements, while also building a centralized Creative Generation Service to remove creative bottlenecks for product teams. He is involved in designing an organization-wide Master Content Bank for reusable creative assets and owns the roadmap for future phases involving personalization, PDP image and video automation, and large-scale enforcement of business logic and brand guidelines. These systems are designed for production deployment, with backend pipelines optimized to push content live on the app with sub-40ms latency. His work heavily involves GenAI orchestration, vision systems, backend development, microservices, and MLOps, using technologies such as OpenAI models, Google Gemini, and Stable Diffusion.\n\nPreviously, Shashwat worked as a Software Developer Intern at Samsung R&D, where he built a real-time revenue forecasting and anomaly detection platform for Samsung Ads. He developed forecasting pipelines combining classical regression techniques with transformer-based time-series models and implemented anomaly detection on forecast residuals to surface revenue deviations in near real time. This system improved prediction accuracy, reduced detection latency, and supported reliable inference under high-throughput production workloads.\n\nShashwat holds a B.Tech. in Mathematics and Computing from the Indian Institute of Technology (IIT) Delhi, with a specialization in Machine Learning and Applied AI. His academic background provides a strong foundation in mathematics, algorithms, and systems, which he applies to building robust, scalable AI solutions. He has consistently performed at a national level in competitive examinations, including JEE Advanced and Mains, NTSE, and the Samsung Software Competency Test, reflecting strong analytical depth and problem-solving ability.\n\nOverall, Shashwat’s interests lie at the intersection of Applied AI, Generative AI systems, software engineering, and large-scale product impact, with a strong focus on building autonomous, business-driven AI platforms that move seamlessly from research to real-world deployment."
+      "title": "Shashwat Raj",
+      "content": "Shashwat Raj is an AI Engineer at Turgon AI (July 2026 to present), based in New Delhi, India. He studied Mathematics and Computing at IIT Delhi, 2021–2025. His focus is language model agents, evaluations, MCP, infrastructure and enterprise deployment. He previously worked at Purplle in Mumbai from April 2025 to July 2026."
     },
-
+    {
+      "id": "turgon",
+      "title": "Current role at Turgon AI",
+      "content": "Shashwat works remotely at Turgon AI on Glamdring, a multi-agent platform for cloud and on-premises deployments. He built spend controls and estimates within 7% of true cost over 289 runs, streaming via gRPC, PostgreSQL pub/sub and server-sent events, agent audit trails and all-or-nothing checkpoints. His QA system uses Claude Agent SDK and Playwright MCP to test scenarios, with a separate model evaluating evidence. It found six bugs on its first run."
+    },
+    {
+      "id": "delivery",
+      "title": "Enterprise delivery",
+      "content": "At Turgon AI, Shashwat owns a Salesforce migration workstream for Penguin Solutions, covering 1.04 million records and 56 objects. He deployed an on-premises licensing proof of concept for Cisco. The acceptance tests became a reusable 30-scenario check."
+    },
     {
       "id": "core_experience_purplle",
-      "title": "Core Work & Experience at Purplle",
-      "type": "Current Experience",
-      "tags": [
-    "Applied AI Engineer",
-    "AI Software Engineer",
-    "Software Engineer",
-    "Generative AI",
-    "GenAI",
-    "Multi-Agent Systems",
-    "Marketing AI",
-    "Creative Automation",
-    "AI Platform Engineering",
-    "Production AI Systems",
-    "LLM Orchestration",
-    "Vision-Language Models",
-    "Diffusion Models",
-    "Stable Diffusion",
-    "LoRA Fine-Tuning",
-    "Computer Vision",
-    "Brand Compliance Systems",
-    "Autonomous AI Systems",
-    "Microservices Architecture",
-    "Backend Engineering",
-    "MLOps",
-    "Scalable AI Platforms",
-    "Product AI",
-    "AdTech",
-    "Growth Engineering"
-  ],
-      "content": "Shashwat is an Applied AI Engineer at Purplle.com (Manash Lifestyle Pvt. Ltd.), recruited under the Leadership Associate – Technology program. His core responsibility is to architect, build, and scale Generative AI systems that directly improve marketing efficiency and power product experiences across the organization. His work sits at the intersection of GenAI research, large-scale system design, and business-critical production deployment.\n\nGenAI Creative Automation Platform (Primary Ownership)\n\nShashwat is the primary contributor to the design and development of an autonomous, multi-agent GenAI Creative Automation Platform used for large-scale creative generation across paid marketing channels such as Meta Ads and Google Ads. The platform is built to replace manual, slow, and expensive creative workflows with a fully automated, AI-driven pipeline.\n\nThe system is structured into distinct but tightly orchestrated agent layers:\n\nIdeation Agents: These agents generate high-volume campaign directions, ad concepts, messaging angles, and creative hypotheses. They are optimized for diversity, coverage, and alignment with brand and campaign goals, enabling rapid exploration of the creative space at scale.\n\nGeneration Agents: This layer converts ideas into high-fidelity static creatives by orchestrating Large Language Models (LLMs), Vision-Language Models (VLMs), and diffusion-based image generation pipelines. It includes Stable Diffusion models fine-tuned using LoRA to ensure brand and product fidelity, while handling prompt orchestration, conditioning, and visual consistency automatically.\n\nModeration Agents: Vision-based evaluators that rank, filter, and validate generated creatives for brand compliance, quality, and business rules. These agents enforce constraints at scale, ensuring that only production-ready assets progress through the pipeline.\n\nThis platform has delivered approximately 10–15× faster creative production, reducing turnaround time from one to two weeks to under three hours, while achieving close to a 95% reduction in cost per creative asset. It has also enabled 10–15× more creative variants per campaign, fundamentally transforming experimentation velocity within marketing teams.\n\nPlatform Scaling and Product Integration (Phase 1 Execution)\n\nBeyond marketing use cases, Shashwat is actively scaling the platform to serve core product surfaces across the Purplle app and web ecosystem. This includes powering L1 app surfaces such as widgets, banners, category placements, and theme-based recommendations using GenAI-generated creatives. He is also building a centralized Creative Generation Service to remove creative bottlenecks for product and growth teams, enabling on-demand asset generation without manual intervention.\n\nAs part of this effort, he is designing and implementing an organization-wide Master Content Bank, a structured system for storing, reusing, and programmatically composing creative assets across teams and use cases. This work requires close collaboration with product, design, and business stakeholders while maintaining system scalability, reliability, and performance.\n\nRoadmap Ownership and Advanced GenAI Capabilities (Phase 2 and Phase 3)\n\nShashwat owns and contributes to the roadmap for future phases of the platform. Planned and ongoing initiatives include user-level personalization of creatives using personas and behavioral signals, intelligent creative shuffling and selection strategies, and GenAI-driven Product Detail Page (PDP) image and video automation for large-scale visual content generation. He is also focused on enforcing business logic, regulatory constraints, and brand guidelines across thousands of generated assets without manual review.\n\nThese initiatives are aimed at establishing GenAI as a first-class production system rather than an experimental capability.\n\nTechnical Scope and Stack\n\nShashwat’s work involves deep hands-on contribution across the full stack of applied AI and systems engineering. His technical scope includes GenAI orchestration across LLMs, VLMs, and diffusion models, LoRA fine-tuning for brand- and product-specific image generation, vision-based evaluation and ranking systems, microservices-based architectures, orchestration pipelines, and MLOps for deployment, monitoring, and iteration at scale. The primary technologies he works with include OpenAI models, Google Gemini, Stable Diffusion, custom vision systems, and cloud-native infrastructure."
-
+      "title": "Prior role at Purplle",
+      "content": "From April 2025 to July 2026, Shashwat was SDE-1 (Applied AI) at Purplle. He owned Helix and Content Bank for 7 brands. The creative platform ran over 4,500 jobs a month with 10–15× faster turnaround, about 95% lower costs and savings of over INR 80 lakh per year. Kafka, Redis caching, batching and prompt compression reduced LLM costs by 60%."
     },
-
+    {
+      "id": "research",
+      "title": "Max Planck Institute",
+      "content": "As an ML research intern in Germany from May to July 2023, Shashwat compared Bayesian, graph and Bradley–Terry models on 384 FIFA matches. His Bayesian ranking reached a Spearman correlation of 0.96 with official rankings."
+    },
+    {
+      "id": "science",
+      "title": "Science Communicator",
+      "content": "Shashwat built a multi-agent Gemini 2.5 Pro system to turn a topic into narrated Manim videos. Scene workers render and inspect frames and audio before patching issues. A multimodal reviewer gives timestamped feedback with up to two review rounds and 12 tool calls per scene."
+    },
+    {
+      "id": "toolkit",
+      "title": "Agentic data migration toolkit",
+      "content": "Shashwat is developing an open-source MCP server for profiling, LLM field mapping with confidence scores, validation, dry runs and reconciliation. The project is still in progress."
+    },
     {
       "id": "project_helix_deep_dive",
       "title": "Project Helix – Autonomous Creative Generation System",
@@ -119,44 +70,14 @@
     "research-to-production",
     "high-scale-ai"
   ],
-  "content": "Project Helix is an end-to-end autonomous creative intelligence system designed and built by Shashwat to transform unstructured brand and product inputs into production-ready, high-fidelity ad creatives at scale. Helix is not a single model or prompt pipeline; it is a modular, schema-driven, multi-agent system that explicitly separates creative reasoning from execution, while enforcing determinism, brand safety, and scalability across the stack.\n\nAt a system level, Helix is composed of four primary layers: Input and Knowledge Ingestion, Ideator (Creative Intelligence), Generator (Execution and Asset Creation), and QA and Deployment. Each layer communicates through strict JSON-based schemas, ensuring predictability, reuse, and governance across large-scale creative generation workflows.\n\nThe Input and Knowledge Ingestion layer converts unstructured brand and product data into a machine-usable knowledge base. Inputs include brand books, guidelines, PDPs, and interview transcripts with marketing and brand stakeholders. GPT-5.1 is used for long-context reasoning, semantic normalization, and schema-compliant structuring. A key design choice is enforcing structure at ingestion time rather than downstream, producing a deterministic Product and Brand Knowledge JSON that all subsequent layers consume.\n\nThe Ideator layer functions as the creative intelligence engine. It performs deep product and category research, including pricing, positioning, competitive framing, and offer analysis, and produces a canonical Product Research document reused across teams. Products are mapped across multiple orthogonal marketing themes such as problem–solution, ingredient-led, lifestyle, and proof-based messaging. Using a fan-out architecture, the system generates hundreds of structured creative ideas per product in parallel, each containing explicit concepts, angles, benefits, visual hooks, and copy intent. External marketing framework JSONs can also be integrated to ensure strategic diversity rather than random variation.\n\nThe Generator layer converts structured ideas into ad-quality static creatives with strict brand and design fidelity. A multi-agent designer system handles layout reasoning, product placement, text density, safe-area enforcement, and SKU-level brand rules before image generation begins. Prompts are treated as executable programs rather than prose, explicitly controlling aspect ratios, visual hierarchy, layout intent, and concept emphasis. Image generation is performed using Gemini image models in edit mode, with immutable references for product images and logos, support for dynamic unseen elements such as promotional badges, and automatic alignment of lighting, shadows, and perspective.\n\nThe QA and Deployment layer validates brand compliance, visual clarity, text legibility, and platform-specific constraints. Generated assets are metadata-tagged and are directly deployable to channels such as Meta and Google Ads through backend pipelines.\n\nAt a system level, Helix is designed to be fully autonomous, massively parallel, deterministic yet creative, feedback-ready, and modular. Product research outputs act as a single source of truth, while ideation outputs can power static images, GIFs, video systems, and copy pipelines. The generator can also operate independently with external idea sources, making the platform extensible beyond its original use case.\n\nHelix is deployed as a centralized backend service exposed via programmatic APIs, supporting both synchronous low-volume requests and asynchronous, queue-based large-scale execution. The system scales concurrently across products, ideas, and variants.\n\nFrom a business and cost perspective, Helix achieves approximately 85% or higher cost reduction, with per-image costs around $0.23 (under ₹65 per asset across multiple aspect ratios). It enables a 6–10× increase in creative volume, with turnaround times of under one hour for hundreds of assets. Project Helix is a production-grade creative intelligence platform, not an experimental GenAI setup, fundamentally changing how creative systems are built, governed, and deployed at scale."
+  "content": "Project Helix is an end-to-end autonomous creative intelligence system designed and built by Shashwat to transform unstructured brand and product inputs into production-ready, high-fidelity ad creatives at scale. Helix is not a single model or prompt pipeline; it is a modular, schema-driven, multi-agent system that explicitly separates creative reasoning from execution, while enforcing determinism, brand safety, and scalability across the stack.\n\nAt a system level, Helix is composed of four primary layers: Input and Knowledge Ingestion, Ideator (Creative Intelligence), Generator (Execution and Asset Creation), and QA and Deployment. Each layer communicates through strict JSON-based schemas, ensuring predictability, reuse, and governance across large-scale creative generation workflows.\n\nThe Input and Knowledge Ingestion layer converts unstructured brand and product data into a machine-usable knowledge base. Inputs include brand books, guidelines, PDPs, and interview transcripts with marketing and brand stakeholders. GPT-5.1 is used for long-context reasoning, semantic normalization, and schema-compliant structuring. A key design choice is enforcing structure at ingestion time rather than downstream, producing a deterministic Product and Brand Knowledge JSON that all subsequent layers consume.\n\nThe Ideator layer functions as the creative intelligence engine. It performs deep product and category research, including pricing, positioning, competitive framing, and offer analysis, and produces a canonical Product Research document reused across teams. Products are mapped across multiple orthogonal marketing themes such as problem–solution, ingredient-led, lifestyle, and proof-based messaging. Using a fan-out architecture, the system generates hundreds of structured creative ideas per product in parallel, each containing explicit concepts, angles, benefits, visual hooks, and copy intent. External marketing framework JSONs can also be integrated to ensure strategic diversity rather than random variation.\n\nThe Generator layer converts structured ideas into ad-quality static creatives with strict brand and design fidelity. A multi-agent designer system handles layout reasoning, product placement, text density, safe-area enforcement, and SKU-level brand rules before image generation begins. Prompts are treated as executable programs rather than prose, explicitly controlling aspect ratios, visual hierarchy, layout intent, and concept emphasis. Image generation is performed using Gemini image models in edit mode, with immutable references for product images and logos, support for dynamic unseen elements such as promotional badges, and automatic alignment of lighting, shadows, and perspective.\n\nThe QA and Deployment layer validates brand compliance, visual clarity, text legibility, and platform-specific constraints. Generated assets are metadata-tagged and are directly deployable to channels such as Meta and Google Ads through backend pipelines.\n\nAt a system level, Helix is designed to be fully autonomous, massively parallel, deterministic yet creative, feedback-ready, and modular. Product research outputs act as a single source of truth, while ideation outputs can power static images, GIFs, video systems, and copy pipelines. The generator can also operate independently with external idea sources, making the platform extensible beyond its original use case.\n\nHelix is deployed as a centralized backend service exposed via programmatic APIs, supporting both synchronous low-volume requests and asynchronous, queue-based large-scale execution. The system scales concurrently across products, ideas, and variants.\n\nThe creative platform combined Helix with Content Bank to process over 4,500 jobs per month for seven brands."
 
     },
-
     {
-      "id": "portfolio_netflix_system",
-      "title": "Portfolio Netflix – AI-Native Personal Platform",
-      "type": "portfolio_project",
-      "tags": [
-    "portfolio-platform",
-    "ai-native-app",
-    "rag-system",
-    "retrieval-augmented-generation",
-    "multi-profile-architecture",
-    "applied-ai",
-    "fullstack-engineering",
-    "backend-systems",
-    "frontend-architecture",
-    "developer-tools",
-    "code-runner",
-    "sandboxed-execution",
-    "llm-integration",
-    "system-design",
-    "product-thinking",
-    "platform-engineering",
-    "nextjs",
-    "fastapi",
-    "python",
-    "docker",
-    "chroma-db",
-    "vector-database",
-    "streaming-systems",
-    "real-world-ai",
-    "human-ai-interaction"
-  ],
-  "content": "This project is a Netflix-style, AI-native personal portfolio platform designed and built by Shashwat to explore how large language models, retrieval systems, and interactive execution environments can be combined into a coherent, production-grade product. Rather than acting as a static portfolio or résumé, the system is designed as a living, queryable, and executable representation of skills, experience, and systems thinking.\n\nThe core idea behind the platform is that different audiences interact with information differently. Recruiters, developers, explorers, and casual visitors ask fundamentally different questions and value different levels of depth. To address this, the platform is intentionally built around multiple isolated profiles, each acting as a bounded context with its own data, interactions, and AI behavior.\n\nThe platform currently supports four profiles: Developer, Recruiter, Adventurer, and Stalker. Each profile has a dedicated frontend surface, isolated backend logic, and its own Retrieval-Augmented Generation (RAG) data source. This separation ensures that responses are context-aware, non-speculative, and aligned with the intent of the user interacting with that profile. For example, the Recruiter profile emphasizes business impact, ownership, and production systems, while the Developer profile focuses on architecture, code, and execution details.\n\nAt the backend, the platform integrates a profile-aware RAG system. Each profile has its own structured JSON knowledge base that is ingested into a vector database (ChromaDB) as a separate collection. During ingestion, content is chunked deterministically, embedded using sentence-transformer-style embeddings, and stored with strict metadata including profile, section identifiers, and titles. This enables precise filtering and retrieval at query time, preventing cross-profile information leakage and ensuring clean grounding.\n\nAt inference time, user queries are embedded and matched only against the relevant profile collection. Retrieved context is injected into tightly scoped system prompts that enforce tone, persona, and non-speculation rules. This design ensures that the AI assistant behaves differently for a recruiter versus a developer, while still being grounded strictly in curated source data. The RAG pipeline is designed to be resettable and extensible, allowing embeddings to be regenerated as the underlying data improves without changing application logic.\n\nA key differentiating feature of the platform is the Developer profile’s interactive Python code runner and IDE-like experience. This feature exists to demonstrate real, executable competence rather than static claims. Users can view, modify, and execute Python code directly within the browser, with outputs streamed back in real time. This transforms the portfolio from a read-only artifact into an interactive technical environment.\n\nThe code execution system is implemented as a secure, sandboxed backend service using Docker-based isolation. Each execution runs inside a constrained container with strict CPU, memory, and time limits. The system includes AST-based static analysis to block unsafe imports and functions, syntax validation, output size limits, and controlled execution environments. Execution output is streamed back to the frontend using Server-Sent Events (SSE), closely mirroring real developer tooling behavior.\n\nThe frontend IDE is intentionally designed to resemble familiar development environments, complete with editable code, syntax highlighting, line numbers, and streaming terminal output. This design choice lowers cognitive load for technical users and makes the interaction feel authentic rather than demonstrative. The goal is not to show code snippets, but to allow users to actively explore, test, and reason about code in real time.\n\nFrom an architectural perspective, the platform is built as a modern monorepo using Turborepo and npm workspaces. The frontend is implemented in Next.js with React and TypeScript, while the backend uses FastAPI with Python. Shared UI components, types, and utilities are packaged into reusable internal libraries. Infrastructure is containerized using Docker and orchestrated with Docker Compose, with Nginx acting as a reverse proxy.\n\nOverall, this project serves as both a personal platform and a technical sandbox. It demonstrates Shashwat’s approach to system design, profile isolation, secure execution, and AI-grounded interaction design. More importantly, it reflects a philosophy that modern portfolios should move beyond static content and instead behave as intelligent, interactive systems that adapt to user intent, surface grounded information, and allow direct engagement with real functionality."
-},
-
+      "id": "portfolio",
+      "title": "Portfolio engineering",
+      "content": "The portfolio combines a Next.js frontend with a FastAPI backend. Visitors can interact with real-time shader art, train a classifier, use a terminal and explore projects through a knowledge graph. The assistant can run locally using a trained question classifier and portfolio passages, or use streaming Gemini retrieval when configured."
+    },
     {
       "id": "project_secure_python_ide",
       "title": "Python Code IDE & Secure Execution Engine",
@@ -285,24 +206,10 @@
   ],
   "content": "Shashwat has demonstrated sustained academic and technical excellence through multiple national-level competitive achievements, reflecting strong mathematical intuition, analytical depth, and high-performance problem-solving ability under pressure.\n\nIn the Joint Entrance Examination (JEE) Advanced and JEE Main 2021, he secured a 99.89 percentile nationwide among over one million candidates, placing him in the top fraction of engineering aspirants in the country. This achievement reflects exceptional proficiency in mathematics, logical reasoning, and structured problem-solving in highly competitive environments.\n\nHe was awarded the National Talent Search Examination (NTSE) Scholarship in 2019, a highly selective national program recognizing academic excellence among more than one million students. This distinction highlights early and sustained strength in analytical thinking, academic rigor, and conceptual clarity.\n\nShashwat also received certificates of merit twice in the Regional Mathematical Olympiad (RMO), demonstrating strong aptitude in advanced mathematical reasoning, abstraction, and proof-based problem solving beyond standard curricular requirements.\n\nIn addition to academic achievements, he qualified Samsung’s Software Competency (SWC) Test at the Advanced level on his first attempt. This selective evaluation focuses on algorithmic problem solving, data structures, complexity analysis, and real-world software engineering scenarios. Successfully clearing this assessment reflects strong foundations in computer science fundamentals and applied systems thinking.\n\nCollectively, these achievements demonstrate consistent excellence across mathematics, computing, and engineering disciplines. They reflect an ability to operate at a national competitive level while translating theoretical rigor into practical technical outcomes.\n\nThis foundation directly supports Shashwat’s work in Applied AI and Generative AI systems, where strong mathematical reasoning, algorithmic clarity, and systems-level thinking are critical to building reliable, scalable, and production-grade engineering solutions."
 },
-
     {
       "id": "contact",
-      "title": "Contact Information",
-      "type": "Contact",
-      "tags": [
-    "contact",
-    "contact-information",
-    "recruiter-contact",
-    "email",
-    "linkedin",
-    "location",
-    "availability",
-    "interview",
-    "hiring",
-    "professional-details"
-  ],
-  "content": "Name: Shashwat Raj\n\nEmail: shashwatrajiitd@gmail.com\n\nLinkedIn: linkedin.com/in/shashwatrajiitd\n\nLocation: Mumbai, Maharashtra, India\n\nShashwat is open and happy to connect for professional conversations, interviews, or exploratory discussions. Recruiters and hiring managers can reach out via email or LinkedIn to schedule a call or interview.\n\nHe is flexible with location and is willing to work from Mumbai, Bangalore, or Gurgaon / New Delhi, depending on role requirements and team needs."
-}
+      "title": "Contact",
+      "content": "Shashwat Raj is based in New Delhi, India. Email shashwatrajiitd@gmail.com. LinkedIn https://www.linkedin.com/in/shashwatrajiitd/. GitHub https://github.com/shashwatrajiitd. Contact Shashwat directly about availability."
+    }
   ]
 }

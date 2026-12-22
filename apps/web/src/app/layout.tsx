@@ -1,34 +1,21 @@
+import { MusicProvider } from '../audio/Music'
 import type { Metadata } from 'next'
-import '../styles/globals.css'
-import '../styles/netflix-theme.css'
+import '../styles/portfolio.css'
 
 export const metadata: Metadata = {
-  title: 'Shashwat Raj | AI Engineer',
-  description: 'AI Engineer | IIT Delhi | Building Scalable AI Systems',
-  icons: {
-    icon: '/assets/icons/icon.png',
-    shortcut: '/assets/icons/icon.png',
-    apple: '/assets/icons/icon.png',
-  },
+  metadataBase: new URL('https://www.shashwatraj.in'),
+  title: 'Shashwat Raj — AI Engineer',
+  description:
+    'AI engineer at Turgon AI in New Delhi. Explore my agent infrastructure, evaluation systems, generative tools and interactive machine learning experiments.',
+  alternates: { canonical: '/' },
+  openGraph: { type: 'website', images: ['/scenes/cover.webp'] },
 }
 
-export default function RootLayout({
-  children,
-}: {
-  children: React.ReactNode
-}) {
+export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en">
-      <head>
-        <link rel="preconnect" href="https://cdnjs.cloudflare.com" />
-        <link
-          rel="stylesheet"
-          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css"
-        />
-      </head>
       <body>
-        <div className="aura-glow"></div>
-        {children}
+        <MusicProvider>{children}</MusicProvider>
       </body>
     </html>
   )

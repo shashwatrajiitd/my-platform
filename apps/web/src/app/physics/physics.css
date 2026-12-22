@@ -1,0 +1,141 @@
+.ph-vista {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.ph-intro {
+  position: relative;
+  pointer-events: none;
+  width: 100%;
+  padding: 0 8vw;
+}
+.ph-intro h1 {
+  font:
+    450 min(11vw, 20vh) / 0.83 Museum,
+    serif;
+  letter-spacing: -0.055em;
+  margin: 35px 0;
+}
+.ph-intro i {
+  color: #f6dcb9;
+}
+.ph-intro > p:last-child {
+  color: #dedce1;
+  max-width: 33ch;
+  font-size: clamp(14px, 1.2vw, 18px);
+}
+.ph-source {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  color: var(--tint);
+  font-size: 14px;
+  border-top: 1px solid var(--line);
+  padding: 14px 0;
+}
+.ph-source svg {
+  flex: none;
+}
+.ph-text {
+  color: #c7c8d2;
+  font-size: 14px;
+  line-height: 1.62;
+}
+.ph-guide table {
+  font-size: 13px;
+  width: 100%;
+  border-collapse: collapse;
+}
+.ph-guide td,
+.ph-guide th {
+  border-bottom: 1px solid var(--line);
+  padding: 6px 3px;
+}
+.ph-guide button,
+.ph-guide select {
+  font-size: 13px;
+  border-radius: 6px;
+  padding: 8px;
+  background: #23242c;
+}
+.ph-guide button[aria-pressed='true'] {
+  background: var(--tint);
+  color: #090a11;
+}
+.ph-guide input {
+  accent-color: var(--tint);
+}
+.ph-guide .mx-proof {
+  margin-block: 22px;
+}
+.ph-vista {
+  opacity: 0;
+  transition: opacity 0.75s;
+}
+.ph-cover .ph-intro {
+  max-width: 100%;
+  text-align: left;
+}
+.ph-cover .ph-intro > p:last-child {
+  margin: 0;
+  max-width: 34ch;
+}
+.ph-cover .mx-discover {
+  left: 8vw;
+}
+.ph-cover .mx-intro-copy h1 {
+  font-size: min(10.4vw, 19svh);
+}
+@media (max-aspect-ratio: 89/100) {
+  .ph-cover .ph-intro {
+    align-self: start;
+    padding-top: 18svh;
+  }
+  .ph-cover .mx-intro-copy h1 {
+    font-size: min(16vw, 11svh);
+    margin-block: 24px;
+  }
+  .ph-cover .ph-intro > p:last-child {
+    width: 80%;
+    font-size: clamp(13px, 1.95vw, 18px);
+  }
+}
+.ph-cover .mx-intro-copy h1 {
+  line-height: 0.92;
+}
+.ph-cover {
+  background: #080d19 center/cover url(/physics/dawn.webp);
+}
+@media (max-aspect-ratio: 89/100) {
+  .ph-cover {
+    background-image: url(/physics/rise.webp);
+  }
+}
+.ph-study {
+  --tint: #8fddf4;
+}
+.ph-study .math-view {
+  background: radial-gradient(ellipse, #0d1929, #040609 78%);
+}
+.ph-study .mx-band h1 {
+  font-size: clamp(28px, 3.8vw, 72px);
+}
+.ph-study .mx-panel > .ph-text {
+  margin-top: 24px;
+}
+.ph-study .mx-equation {
+  margin: 22px 0;
+}
+.ph-study .math-caption {
+  line-height: 1.55;
+}
+@media (max-width: 535px) {
+  .ph-study .mx-band h1 {
+    font-size: 23px !important;
+  }
+  .ph-study .math-caption {
+    font-size: 9px;
+  }
+}
