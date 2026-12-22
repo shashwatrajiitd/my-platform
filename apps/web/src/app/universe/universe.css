@@ -1,0 +1,241 @@
+.uv {
+  background: radial-gradient(ellipse at 74% 42%, #171327, #06070a 65%);
+  padding: 0 6vw;
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+}
+.uv-bar,
+.uv-bar a,
+.uv-controls,
+.uv-caption h2,
+.uv-caption a,
+.uv-player > div,
+.uv-player button {
+  display: flex;
+  align-items: center;
+}
+.uv-bar {
+  gap: 4vw;
+  height: 80px;
+  font-size: 14px;
+}
+.uv-bar a {
+  gap: 9px;
+}
+.uv-bar a:first-child {
+  margin-right: auto;
+}
+.uv a:hover {
+  color: #f7c382;
+}
+.uv-bar .uv-music {
+  flex-shrink: 0;
+}
+.uv-bar .uv-music[aria-pressed='true'] {
+  border-color: currentColor;
+  color: #f7c382;
+}
+.uv-intro {
+  display: grid;
+  grid-template-columns: 45% 55%;
+  flex: 1;
+  align-items: center;
+  min-height: 390px;
+}
+.uv h1,
+.uv h2 {
+  font:
+    450 min(7.9vw, 14svh) / 0.91 Museum,
+    serif;
+  letter-spacing: -0.053em;
+}
+.uv h1 i,
+.uv-caption .mono {
+  color: #e7c69b;
+}
+.uv-intro p,
+.uv-caption p:last-child {
+  color: #bcbac5;
+  max-width: 38ch;
+  margin-top: 26px;
+  font-size: clamp(16px, 1.25vw, 21px);
+}
+.uv-figure {
+  height: 100%;
+  position: relative;
+}
+.uv-stars,
+.uv-still {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  background-size: contain;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+.uv-controls {
+  gap: 5vw;
+  padding: 4vh 0;
+  border-top: 1px solid var(--edge);
+}
+.uv-caption {
+  flex: 1;
+  animation: arrival 0.7s ease;
+}
+.uv-caption h2 {
+  flex-wrap: wrap;
+  font-size: clamp(28px, 3.2vw, 63px);
+  gap: 12px;
+  margin-top: 13px;
+}
+.uv-caption a {
+  gap: 7px;
+}
+.uv-caption a svg {
+  width: 17px;
+  align-self: flex-start;
+}
+.uv-caption p:last-child {
+  font-size: 14px;
+  max-width: 68ch;
+  margin-top: 16px;
+  min-height: 4.7em;
+}
+.uv-player {
+  width: 32vw;
+}
+.uv-player > div {
+  gap: 12px;
+  margin-top: 12px;
+}
+.uv-player button {
+  width: 42px;
+  height: 42px;
+  justify-content: center;
+  border: 1px solid var(--edge);
+  border-radius: 100%;
+}
+.uv-player svg {
+  width: 17px;
+}
+.uv-player input {
+  flex: 1;
+  min-width: 0;
+  accent-color: #f5d6ab;
+}
+.uv-player > div + div button {
+  flex: 1;
+  border: none;
+  border-top: 2px solid #ffffff27;
+  border-radius: 0;
+  font:
+    12px Plex,
+    monospace;
+  color: var(--muted);
+}
+.uv-player button:hover,
+.uv-player button[aria-current] {
+  color: #f5d6ab;
+  border-color: currentColor;
+}
+@keyframes arrival {
+  from {
+    opacity: 0.3;
+  }
+}
+@media (max-width: 780px) {
+  .uv {
+    padding: 0 5vw;
+  }
+  .uv-bar {
+    height: 58px;
+    font-size: 12px;
+    gap: 3.7vw;
+  }
+  .uv-bar a {
+    gap: 4px;
+  }
+  .uv-bar .uv-music {
+    width: 36px;
+    height: 36px;
+  }
+  .uv-intro {
+    display: flex;
+    flex-direction: column;
+    margin-top: 18px;
+    text-align: center;
+    min-height: 40vh;
+  }
+  .uv h1 {
+    font-size: min(13.5vw, 8vh);
+  }
+  .uv-intro p {
+    margin: 15px auto 0;
+    font-size: 13px;
+  }
+  .uv-figure {
+    flex: 1;
+    width: 100%;
+    min-height: 27svh;
+  }
+  .uv-controls {
+    display: block;
+    padding: 18px 0;
+  }
+  .uv-player {
+    width: 100%;
+  }
+  .uv-caption h2 {
+    font-size: clamp(21px, 5.7vw, 33px);
+    gap: 5px;
+    letter-spacing: -0.04em;
+  }
+  .uv-caption a {
+    gap: 2px;
+  }
+  .uv-caption svg {
+    width: 14px;
+    height: 14px;
+  }
+  .uv-caption p:last-child {
+    font-size: 13px;
+    margin: 10px 0 0;
+  }
+}
+@media (max-width: 380px) {
+  .uv-bar {
+    font-size: 11px;
+    gap: 1.8vw;
+    letter-spacing: -0.02em;
+  }
+}
+@media (max-width: 780px) and (max-height: 750px) {
+  .uv-intro {
+    margin-top: 4px;
+    min-height: 34svh;
+  }
+  .uv-figure {
+    min-height: 22svh;
+  }
+  .uv-intro p {
+    font-size: 12px;
+    margin-top: 9px;
+  }
+  .uv-controls {
+    padding: 9px 0;
+  }
+  .uv-caption p:last-child {
+    font-size: 12px;
+  }
+  .uv-player > div {
+    margin-top: 7px;
+  }
+}
+.uv-caption .uv-work {
+  display: inline-flex;
+  color: #efcea5;
+  gap: 2px;
+  vertical-align: baseline;
+}

@@ -1,0 +1,275 @@
+.pg-stage.chart-lab {
+  container-type: size;
+  background: radial-gradient(ellipse at 55% 32%, #212434 0%, #12131d 55%, #090b12);
+}
+.cl-panel {
+  display: grid;
+  grid-template-rows: auto auto minmax(0, 1fr) auto auto;
+  width: min(91cqw, 940px);
+  height: 89cqh;
+  font:
+    400 clamp(12px, 1.5cqw, 16px) / 1.15 Inter,
+    sans-serif;
+}
+.cl-label {
+  color: #a6a8bd;
+  font-size: clamp(9px, 1.3cqw, 11px);
+}
+.cl-panel h3 {
+  font:
+    500 clamp(21px, min(4.3cqw, 7cqh), 44px) / 1.1 Display,
+    sans-serif;
+  letter-spacing: -0.04em;
+  margin-top: 5px;
+}
+.cl-plot {
+  position: relative;
+  margin: clamp(10px, 4cqh, 30px) 0;
+}
+.cl-plot > div {
+  position: absolute;
+  inset: 0;
+}
+.cl-legend,
+.cl-detail {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.cl-legend {
+  gap: clamp(7px, 2cqw, 26px);
+}
+.cl-legend button {
+  padding: 6px 1px;
+  font-size: 0.95em;
+  opacity: 0.72;
+  border-bottom: 1px solid transparent;
+}
+.cl-legend button:before {
+  content: '';
+  display: inline-block;
+  width: 0.6em;
+  height: 0.6em;
+  border-radius: 50%;
+  background: currentColor;
+  margin-right: 0.45em;
+}
+.cl-legend button[aria-pressed='true'] {
+  opacity: 1;
+  border-color: currentColor;
+}
+.cl-detail {
+  margin-top: 2cqh;
+  color: #dddde9;
+  font:
+    400 clamp(10px, 1.5cqw, 14px) / 1.4 Plex,
+    monospace;
+  letter-spacing: -0.03em;
+  text-align: center;
+}
+.cl-flow {
+  display: grid;
+  grid-template-columns: min(16%, 85px) 1fr min(20%, 93px);
+  gap: 2%;
+}
+.cl-flow svg {
+  height: 100%;
+  position: absolute;
+  left: min(18%, calc(85px + 2%));
+  width: calc(96% - min(16%, 85px) - min(20%, 93px));
+}
+.cl-flow path {
+  cursor: pointer;
+}
+.cl-flow path:hover {
+  opacity: 1;
+}
+.cl-bank {
+  position: relative;
+}
+.cl-bank:last-child {
+  grid-column: 3;
+}
+.cl-bank button {
+  position: absolute;
+  transform: translateY(-50%);
+  width: 100%;
+  text-align: left;
+  line-height: 1.05;
+}
+.cl-bank:first-child button {
+  text-align: right;
+}
+.cl-bank small {
+  display: block;
+  opacity: 0.75;
+  font:
+    400 0.84em Plex,
+    monospace;
+}
+.cl-bank button[aria-pressed='true'] {
+  font-weight: 650;
+}
+.cl-heat,
+.cl-tree,
+.cl-tree > div,
+.cl-heat > div {
+  display: grid;
+  gap: clamp(3px, 0.65cqw, 9px);
+}
+.cl-heat {
+  grid-template-rows: auto repeat(4, 1fr);
+  font:
+    400 clamp(10px, 1.55cqw, 18px) Plex,
+    monospace;
+}
+.cl-heat > div {
+  grid-template-columns: 1.4fr repeat(7, 1fr);
+  align-items: stretch;
+}
+.cl-heat span {
+  align-self: center;
+}
+.cl-heat > div:first-child {
+  text-align: center;
+  color: #babace;
+}
+.cl-heat button,
+.cl-tree button {
+  border-radius: clamp(4px, 0.8cqw, 12px);
+}
+.cl-heat button[aria-pressed='true'],
+.cl-tree button[aria-pressed='true'] {
+  box-shadow:
+    inset 0 0 0 2px white,
+    inset 0 0 0 3px #111b;
+}
+.cl-tree button {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: start;
+  padding: min(2.5cqw, 2cqh);
+  color: #100d19;
+  line-height: 1;
+}
+.cl-tree b {
+  font:
+    500 clamp(18px, min(6.2cqw, 9cqh), 66px) / 1 Display,
+    sans-serif;
+  letter-spacing: -0.05em;
+}
+.cl-tree button:hover,
+.cl-heat button:hover {
+  filter: brightness(1.2);
+}
+.cl-plot .cl-scatter {
+  inset: 8px 14px 20px 34px;
+  border-left: 1px solid #fff3;
+  border-bottom: 1px solid #fff3;
+  background:
+    linear-gradient(to bottom, #ffffff24 1px, transparent 1px),
+    linear-gradient(to right, #ffffff24 1px, transparent 1px);
+  background-size: 25% 25%;
+  font:
+    400 clamp(10px, 1.4cqw, 13px) Plex,
+    monospace;
+  color: #bcbccd;
+}
+.cl-scatter span {
+  position: absolute;
+  right: calc(100% + 6px);
+  transform: translateY(50%);
+}
+.cl-scatter small {
+  position: absolute;
+  top: calc(100% + 4px);
+  transform: translateX(-50%);
+  font-size: inherit;
+}
+.cl-scatter button {
+  position: absolute;
+  transform: translate(-50%, 50%);
+  width: clamp(17px, 3cqw, 32px);
+  aspect-ratio: 1;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+}
+.cl-scatter button:before {
+  content: '';
+  width: 52%;
+  aspect-ratio: 1;
+  background: currentColor;
+  border-radius: 50%;
+  box-shadow: 0 0 15px currentColor;
+}
+.cl-scatter button[aria-pressed='true'],
+.cl-scatter button:hover {
+  outline: 1px solid currentColor;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .cl-flow path {
+    transition: opacity 0.25s;
+  }
+  .cl-plot {
+    animation: cl-appear 0.55s var(--ease);
+  }
+  .cl-flow svg {
+    animation: cl-wipe 0.78s var(--ease);
+  }
+  .cl-heat button,
+  .cl-tree button,
+  .cl-scatter button:before {
+    animation: cl-expand 0.68s var(--ease);
+  }
+}
+@keyframes cl-appear {
+  from {
+    opacity: 0;
+    transform: translateY(7px);
+  }
+}
+@keyframes cl-wipe {
+  from {
+    clip-path: inset(0 100% 0 0);
+  }
+  to {
+    clip-path: inset(0);
+  }
+}
+@keyframes cl-expand {
+  from {
+    scale: 0.78;
+    opacity: 0.3;
+  }
+}
+@media (max-width: 520px) {
+  .pg-controls.cl-controls {
+    gap: 5px;
+  }
+  .pg-controls.cl-controls button {
+    padding: 0 8px;
+    font-size: 11px;
+  }
+}
+@container (height < 345px) {
+  .cl-panel {
+    height: 95cqh;
+  }
+  .cl-plot {
+    margin: 8px 0;
+  }
+  .cl-bank small {
+    display: none;
+  }
+  .cl-detail {
+    margin-top: 4px;
+  }
+  .cl-tree button {
+    padding: 5px;
+  }
+  .cl-tree b {
+    font-size: 16px;
+  }
+}

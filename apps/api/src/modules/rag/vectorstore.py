@@ -1,7 +1,9 @@
 from __future__ import annotations
 
 import functools
+import hashlib
 import os
+from pathlib import Path
 from typing import Literal
 
 from .embeddings import EMBEDDING_MODEL
@@ -56,6 +58,15 @@ def get_client():
     )
 
 
+def collection_name(profile: str) -> str:
+    """Index each revision separately so persisted volumes never mix resume versions."""
+    if profile not in VALID_PROFILES:
+        raise ValueError(f"Invalid profile: {profile}")
+    source = Path(__file__).parent / "data" / f"{profile}.json"
+    revision = hashlib.sha256(EMBEDDING_MODEL.encode() + source.read_bytes()).hexdigest()[:12]
+    return f"{profile}_docs_{revision}"
+
+
 @functools.lru_cache(maxsize=4)
 def get_collection(profile: str):
     """
@@ -66,24 +77,9 @@ def get_collection(profile: str):
         raise ValueError(f"Invalid profile '{profile}'. Expected one of: {', '.join(VALID_PROFILES)}")
 
     client = get_client()
-    name = f"{profile}_docs"
+    name = collection_name(profile)
 
-    # Store the embedding model used to build this collection so future upgrades
-    # can detect mismatches and force a rebuild.
-    desired_metadata = {"embedding_model": EMBEDDING_MODEL}
-
-    # Prefer fetching first so we can read metadata (if present).
-    try:
-        col = client.get_collection(name=name)
-        meta = getattr(col, "metadata", None) or {}
-        if isinstance(meta, dict) and meta.get("embedding_model") == EMBEDDING_MODEL:
-            return col
-        # If metadata is missing or mismatched, we keep the existing collection.
-        # Rebuilds are handled explicitly via `recreate_collection()` (used by `--reset` ingest).
-        return col
-    except Exception:
-        # Collection doesn't exist yet: create with metadata.
-        return client.get_or_create_collection(name=name, metadata=desired_metadata)
+    return client.get_or_create_collection(name=name, metadata={"embedding_model": EMBEDDING_MODEL})
 
 
 def recreate_collection(profile: str):
@@ -98,7 +94,7 @@ def recreate_collection(profile: str):
         raise ValueError(f"Invalid profile '{profile}'. Expected one of: {', '.join(VALID_PROFILES)}")
 
     client = get_client()
-    name = f"{profile}_docs"
+    name = collection_name(profile)
     try:
         client.delete_collection(name=name)
     except Exception:
