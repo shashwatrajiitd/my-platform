@@ -1,7 +1,8 @@
-import { useState } from 'react'
+import { Fragment, useState } from 'react'
 import { ArrowUp, ArrowUpRight, Check, Copy, Download, Plus, Sparkles } from 'lucide-react'
 import { roles, email, github, linkedin, resume, detailed, honors } from './content'
 import Story from './Story'
+import Invitation from './Invitation'
 import { Heading } from './Work'
 
 export function Experience() {
@@ -11,35 +12,38 @@ export function Experience() {
       <div className="block">
         <Heading id="02" title="Experience" />
         {roles.map((role, i) => (
-          <article className="role reveal" key={role.name}>
-            <button
-              className="wide"
-              onClick={() => change(active === i ? -1 : i)}
-              aria-controls={'role' + i}
-              aria-expanded={i === active}
-            >
-              <span className="mono">{role.date}</span>
-              <span>{role.name}</span>
-              <small>{role.position}</small>
-              <Plus />
-            </button>
-            <div className="role-body" id={'role' + i} aria-hidden={i !== active}>
-              <div>
-                <div className="role-data">
-                  <span className="mono">{role.location}</span>
-                  <div>
-                    <p>{role.summary}</p>
-                    <p>{role.detail}</p>
-                    <small>{role.stack}</small>
-                  </div>
-                  <div className="metric">
-                    <strong>{role.metric}</strong>
-                    <span>{role.unit}</span>
+          <Fragment key={role.name}>
+            <article className="role reveal">
+              <button
+                className="wide"
+                onClick={() => change(active === i ? -1 : i)}
+                aria-controls={'role' + i}
+                aria-expanded={i === active}
+              >
+                <span className="mono">{role.date}</span>
+                <span>{role.name}</span>
+                <small>{role.position}</small>
+                <Plus />
+              </button>
+              <div className="role-body" id={'role' + i} aria-hidden={i !== active}>
+                <div>
+                  <div className="role-data">
+                    <span className="mono">{role.location}</span>
+                    <div>
+                      <p>{role.summary}</p>
+                      <p>{role.detail}</p>
+                      <small>{role.stack}</small>
+                    </div>
+                    <div className="metric">
+                      <strong>{role.metric}</strong>
+                      <span>{role.unit}</span>
+                    </div>
                   </div>
                 </div>
               </div>
-            </div>
-          </article>
+            </article>
+          {i === 0 && <Invitation />}
+          </Fragment>
         ))}
         <div className="actions">
           <a className="pill solid" href={resume} download>
