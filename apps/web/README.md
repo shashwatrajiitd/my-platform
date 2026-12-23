@@ -43,7 +43,7 @@ PLAY_BUILD=out/dev npm run dev -w @portfolio/web -- -H 127.0.0.1 -p 3100
 
 The waveform button starts **Afterlight**, a 2 minute 40 second original score. The site streams the MP3 only after a click. Playback continues across internal page links and lowers in volume during the Fourier instrument, gravitational chirp and Resonance. The music pauses when the tab is hidden.
 
-The [agent test](http://localhost:3100/#agent-test) follows one example from its prompt through playback and review. Scroll either way or use the stage buttons. The example uses simulated data. With reduced motion enabled, the buttons control the story without pinning the page.
+The [agent test](http://localhost:3100/#agent-test) shows two agents handing off plain-English scenarios to a QA platform. A browser agent pauses and resumes a simulated Atlas run. The tester compares two screenshots with the expected results and produces a downloadable HTML report. All data and browser actions are simulated on the page. Scroll, select a stage or choose **Play all** for continuous playback. With reduced motion enabled, the buttons show completed steps without pinning the page.
 
 To remix the score, install NumPy, SciPy, pyloudnorm and LAME and run `python scripts/afterlight.py /tmp/afterlight-samples` from `apps/web`. The renderer caches individual Kawai grand piano and pipe organ notes from the [Versilian Community Sample Library](https://github.com/sgossner/VCSL) (CC0), synthesizes the string section and lower organ ranks, applies stereo hall reflections and exports `public/assets/audio/afterlight.mp3`.
 

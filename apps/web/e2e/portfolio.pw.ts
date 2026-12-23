@@ -1,3 +1,4 @@
+import { readFile } from 'node:fs/promises'
 import { expect, test } from '@playwright/test'
 
 test.beforeEach(async ({ page }) => {
@@ -30,41 +31,130 @@ test('questions, follow-ups, citations and navigation', async ({ page }) => {
   await expect(page.locator('#role1')).toHaveAttribute('aria-hidden', 'false')
 })
 
-test('Turgon’s test run follows manual steps, scrolling and jumps back', async ({ page, isMobile }) => {
+test('Turgon’s test run supports five steps, report download, scrolling and replay', async ({
+  page,
+  isMobile,
+}, info) => {
+  const viewport = page.viewportSize()
   if (isMobile) await page.setViewportSize({ width: 320, height: 740 })
   const story = page.locator('#experience .story')
+  const visual = story.locator('.test-visual')
   const nav = story.locator('.story-nav')
-  const labels = ['01 Scenario', '02 Action', '03 Evidence']
+  const steps = [
+    { name: '01 Write', title: 'Write', action: 'Set URL', at: 0, details: ['42%'] },
+    {
+      name: '02 URL',
+      title: 'target',
+      action: 'Run tests',
+      at: 0.29,
+      details: ['https://app.example.com/atlas'],
+    },
+    { name: '03 Agent', title: 'agent', action: 'Review results', at: 0.5, details: ['68%'] },
+    {
+      name: '04 Verify',
+      title: 'evidence',
+      action: 'Generate report',
+      at: 0.71,
+      details: ['Pause.png', 'Resume.png', 'EXPECTED', 'OBSERVED', '42% → 68%'],
+    },
+    { name: '05 Report', title: 'report', action: 'Replay story', at: 0.94, details: [] },
+  ]
+  const next = (index: number) => story.getByRole('button', { name: steps[index].action, exact: true })
   const check = async (index: number) => {
-    await expect(nav.getByRole('button', { pressed: true })).toHaveAccessibleName(labels[index])
-    await expect(story.locator('.sequence h3')).toContainText(['sentence', 'browser', 'happened'][index])
-    if (index === 2) await expect(story.locator('.sequence')).toContainText('six bugs')
+    await expect(nav.getByRole('button', { pressed: true })).toHaveAccessibleName(steps[index].name)
+    await expect(story.locator('.sequence h3')).toContainText(steps[index].title)
+    await expect(next(index)).toBeVisible()
+    if (index === 4) await expect(story.locator('.sequence')).toContainText('six bugs')
   }
 
   // Reduced motion keeps the story under manual control.
-  await expect(story.locator('.test-visual')).toBeVisible()
-  for (const index of [1, 2, 0]) {
-    await nav.getByRole('button', { name: labels[index] }).click()
+  await expect(visual).toBeVisible()
+  for (const [index, step] of steps.entries()) {
+    await nav.getByRole('button', { name: step.name, exact: true }).click()
     await check(index)
+    for (const detail of step.details) await expect(visual).toContainText(detail, { useInnerText: true })
     expect(await story.evaluate((el) => el.scrollWidth - innerWidth)).toBeLessThanOrEqual(1)
+    expect(
+      await visual.locator('.test-screen').evaluate((el) => el.scrollWidth - el.clientWidth),
+    ).toBeLessThanOrEqual(1)
+    if (process.env.STORY_SNAPSHOTS && (index === 0 || index === 3)) {
+      await story.locator('.stage').screenshot({ path: info.outputPath(info.project.name + index + '.png') })
+    }
+  }
+  const report = story.getByRole('link', { name: 'Download report', exact: true })
+  const [file] = await Promise.all([page.waitForEvent('download'), report.click()])
+  expect(file.suggestedFilename()).toMatch(/\.html$/i)
+  expect(await file.failure()).toBeNull()
+  const html = await readFile(await file.path(), 'utf8')
+  for (const detail of ['Simulated data', '2 passed', '42% → 68%', 'Screenshot 01', 'Screenshot 02']) {
+    expect(html).toContain(detail)
   }
 
+  if (isMobile && viewport) await page.setViewportSize(viewport)
   await page.emulateMedia({ reducedMotion: 'no-preference' })
   await expect.poll(() => story.evaluate((el) => el.clientHeight > innerHeight)).toBe(true)
-  for (const [index, fraction] of [0, 0.5, 0.9].entries()) {
+  for (const [index, step] of steps.entries()) {
     await story.evaluate((el, progress) => {
       const start = el.getBoundingClientRect().top + scrollY
-      window.scrollTo({ top: start + (el.clientHeight - innerHeight) * progress, behavior: 'instant' })
-    }, fraction)
+      const travel = el.clientHeight - el.querySelector('.stage')!.clientHeight
+      window.scrollTo({ top: start + travel * progress, behavior: 'instant' })
+    }, step.at)
     await check(index)
   }
-  await nav.getByRole('button', { name: labels[0] }).click()
+  await nav.getByRole('button', { name: steps[0].name, exact: true }).click()
   await check(0)
   await expect.poll(() => story.evaluate((el) => Math.abs(el.getBoundingClientRect().top))).toBeLessThan(2)
-  for (const [index, name] of ['Run example', 'Review evidence', 'Replay example'].entries()) {
-    await story.getByRole('button', { name }).click()
-    await check((index + 1) % 3)
+  for (const index of steps.keys()) {
+    await next(index).click()
+    await check((index + 1) % steps.length)
   }
+})
+
+test('Turgon’s agents hand off scenarios, drive Atlas and verify screenshots in playback', async ({
+  page,
+  isMobile,
+}, info) => {
+  test.setTimeout(55000)
+  if (!isMobile) await page.setViewportSize({ width: 636, height: 854 })
+  await page.emulateMedia({ reducedMotion: 'no-preference' })
+  const stage = page.locator('#agent-test .stage')
+  const shot = stage.locator('.test-content')
+  const play = stage.getByRole('button', { name: 'Play all' })
+  const capture = async (name: string) => {
+    const bounds = await stage.boundingBox()
+    expect(bounds!.height).toBeLessThanOrEqual(855)
+    expect(
+      await stage.locator('.test-screen').evaluate((el) => el.scrollWidth - el.clientWidth),
+    ).toBeLessThanOrEqual(1)
+    if (process.env.STORY_SNAPSHOTS) {
+      await page.screenshot({ path: info.outputPath(name + '.png') })
+    }
+  }
+
+  await stage.evaluate((el) => el.scrollIntoView({ block: 'center', behavior: 'instant' }))
+  await expect(play).toBeInViewport()
+  await play.click()
+  await expect(stage.getByRole('button', { name: 'Stop' })).toBeVisible()
+  await expect(shot.locator('.test-lines .lucide-check')).toHaveCount(2)
+  await capture('agents')
+  await expect(shot.locator('.test-address .lucide-check')).toBeVisible({ timeout: 8000 })
+  await expect(shot.locator('.test-handoff')).toContainText('2 scenarios received')
+  await capture('handoff')
+  const run = shot.locator('.test-viewport')
+  await expect(run.locator('.test-status')).toContainText('Paused42%', { timeout: 8500 })
+  await expect(run.locator('.test-pointer')).toHaveAttribute('data-show', 'true')
+  await capture('agent')
+  await expect(run.locator('.test-status')).toContainText('Resumed68%')
+  await expect(shot.locator('[data-captured=true]')).toHaveCount(2, { timeout: 7500 })
+  await expect(shot.locator('[data-review=true]')).toHaveCount(2)
+  await expect(shot.locator('.test-checks .lucide-check')).toHaveCount(2)
+  await capture('review')
+  await expect(shot.locator('.test-summary')).toContainText('All tests passed', { timeout: 7500 })
+  await capture('report')
+  await stage.getByRole('button', { name: 'Replay story' }).click()
+  await expect(stage.getByRole('button', { name: 'Stop' })).toBeVisible()
+  await stage.getByRole('button', { name: 'Stop' }).click()
+  await expect(play).toBeVisible()
 })
 
 test('project walkthroughs, archive and downloads', async ({ page }) => {
