@@ -1,30 +1,70 @@
-import { ArrowRight, Check, CircleCheck, Globe, Pause, Play, RotateCcw, SquareTerminal } from 'lucide-react'
+import type { CSSProperties } from 'react'
+import {
+  ArrowRight,
+  Download,
+  FileCheck2,
+  Globe,
+  ListChecks,
+  Play,
+  RotateCcw,
+  ScanEye,
+  Square,
+  SquareTerminal,
+} from 'lucide-react'
+import { BrowserRun, Report, Scenarios, Shot, Target, Verification } from './TestScreens'
+import { reportUrl, targetUrl } from './testReport'
 import { useStory } from './useStory'
 
 const scenes = [
   {
-    label: 'Scenario',
-    title: 'Start with a sentence.',
-    text: 'Can an agent pause a run and pick up where it left off? At Turgon AI, I built a system that turns a request like this into a browser test.',
-    action: 'Run example',
+    label: 'Write',
+    title: 'Write the scenarios.',
+    text: 'I built a QA platform at Turgon AI. In this demo, one agent writes a test for pausing a run. Another writes a test for resuming it.',
+    action: 'Set URL',
     icon: SquareTerminal,
-    screen: 'Test prompt',
+    screen: 'Test scenarios',
+    shot: Scenarios,
+    duration: 3000,
   },
   {
-    label: 'Action',
-    title: 'Watch the browser.',
-    text: 'I connected the Claude Agent SDK to Playwright through MCP. Watch the line flatten as the agent clicks Pause, then climb again when it clicks Resume.',
-    action: 'Review evidence',
+    label: 'URL',
+    title: 'Set the target.',
+    text: 'Both agents send their scenarios to the QA platform. I give it the URL for Atlas, the sample project we’ll test.',
+    action: 'Run tests',
+    icon: ListChecks,
+    screen: 'QA platform',
+    shot: Target,
+    duration: 2900,
+  },
+  {
+    label: 'Agent',
+    title: 'Watch the agent.',
+    text: 'Atlas opens in a browser. I connected the Claude Agent SDK to Playwright so the agent can click Pause, check the counter and click Resume.',
+    action: 'Review results',
     icon: Globe,
-    screen: 'Project / Run',
+    screen: targetUrl.replace('https://', ''),
+    shot: BrowserRun,
+    duration: 6200,
   },
   {
-    label: 'Evidence',
-    title: 'Check what happened.',
-    text: 'A second model compares the recording with the prompt. This example passes. The first real test run caught six bugs in the platform.',
-    action: 'Replay example',
-    icon: CircleCheck,
-    screen: 'Review / Trace',
+    label: 'Verify',
+    title: 'Check the evidence.',
+    text: 'A second model acts as the tester. It captures two screenshots and checks the recording. Progress held at 42%, then climbed to 68% after Resume.',
+    action: 'Generate report',
+    icon: ScanEye,
+    screen: 'QA tester',
+    shot: Verification,
+    duration: 3900,
+  },
+  {
+    label: 'Report',
+    title: 'Read the report.',
+    text: 'The report pairs each result with a screenshot. Both tests pass here. On its first real run, the platform caught six bugs.',
+    action: 'Replay story',
+    icon: FileCheck2,
+    screen: 'Test report',
+    shot: Report,
+    duration: 1500,
   },
 ]
 
@@ -65,43 +105,11 @@ function LightTrails() {
   )
 }
 
-function RunTrace({ active }: { active: boolean }) {
+function TestVisual({ current, jump, motion, playing, playAll, take, scrub }: ReturnType<typeof useStory>) {
+  const { screen, action, icon: Icon, shot, duration } = scenes[current]
+  const last = current === scenes.length - 1
   return (
-    <div className="test-timeline" aria-hidden={!active}>
-      <svg viewBox="0 0 360 78" fill="none" aria-hidden="true">
-        <path d="M0 14H360 M0 39H360 M0 64H360" stroke="#fff2" strokeDasharray="2 4" />
-        <rect x="117" width="102" height="78" fill="#ffab5721" />
-        <path d="M117 0V78M219 0V78" stroke="#ff996488" strokeDasharray="3 3" />
-        <path
-          className="test-path"
-          pathLength="1"
-          d="M0 70L16 65L24 66L37 57L43 59L50 54L70 52L83 44L98 45L117 38H219L234 35L247 29L261 31L277 22L294 20L301 16L310 19L325 10L337 13L360 5"
-          stroke="#ff9255"
-          strokeLinejoin="round"
-          strokeWidth="2.5"
-        />
-        {[117, 219].map((x) => (
-          <circle key={x} cx={x} cy={38} r="5" fill="#ffb381" />
-        ))}
-      </svg>
-      <div>
-        <span>
-          <Play /> Running
-        </span>
-        <span>
-          <Pause /> Paused
-        </span>
-        <span>
-          <Play /> Resumed
-        </span>
-      </div>
-    </div>
-  )
-}
-
-function TestVisual({ current, next }: { current: number; next: () => void }) {
-  return (
-    <div className="test-visual" data-step={current}>
+    <div className="test-visual" data-step={current} data-motion={motion}>
       <LightTrails />
       <div className="test-stack">
         <div className="test-glass" aria-hidden="true" />
@@ -111,30 +119,39 @@ function TestVisual({ current, next }: { current: number; next: () => void }) {
             <i />
             <i />
             <i />
-            {scenes.map(({ screen, icon: Icon }, i) => (
-              <span key={screen} aria-hidden={current !== i}>
-                <Icon />
-                {screen}
-              </span>
-            ))}
+            <span key={screen}>
+              <Icon />
+              {screen}
+            </span>
           </div>
-          <div className="test-content">
-            <p aria-hidden={current !== 0}>
-              Open the project, pause the run, then resume it.
-              <i />
-            </p>
-            <RunTrace active={current === 1} />
-            <div className="test-report" aria-hidden={current !== 2}>
-              {['Project opened', 'Run paused', 'Progress resumed'].map((item, i) => (
-                <div key={item}>
-                  <Check /> {item} <span>{['Screenshot', 'Video', 'Timeline'][i]}</span>
-                </div>
-              ))}
-            </div>
+          <div className="test-content" key={`${current}-${motion}-${take}`}>
+            <Shot motion={motion} scrub={scrub} duration={duration} render={shot} />
           </div>
-          <button className="test-next" onClick={next}>
-            {scenes[current].action} {current === 2 ? <RotateCcw /> : <ArrowRight />}
-          </button>
+          <div className="test-actions">
+            <button
+              className="test-next"
+              onClick={last && motion === 'animate' ? playAll : () => jump(last ? 0 : current + 1)}
+            >
+              {action} {last ? <RotateCcw /> : <ArrowRight />}
+            </button>
+            {last ? (
+              <a href={reportUrl()} download="atlas-qa-042.html" aria-label="Download report">
+                <Download /> Download
+              </a>
+            ) : (
+              <button className="test-play" onClick={playAll}>
+                {playing ? (
+                  <>
+                    <Square fill="currentColor" /> Stop
+                  </>
+                ) : (
+                  <>
+                    <Play fill="currentColor" /> Play all
+                  </>
+                )}
+              </button>
+            )}
+          </div>
         </div>
       </div>
     </div>
@@ -142,11 +159,12 @@ function TestVisual({ current, next }: { current: number; next: () => void }) {
 }
 
 export default function Story() {
-  const { root, current, jump } = useStory()
+  const story = useStory(scenes)
+  const { root, current, jump } = story
   return (
     <div className="story" ref={root} id="agent-test" role="region" aria-label="Inside an agent test">
       <div className="stage">
-        <TestVisual current={current} next={() => jump((current + 1) % scenes.length)} />
+        <TestVisual {...story} />
         <div className="test-story">
           <p className="mono">
             <em>Turgon AI</em> / Inside an agent test
@@ -166,8 +184,13 @@ export default function Story() {
           </div>
           <div className="story-nav" role="group" aria-label="Test stages">
             {scenes.map(({ label }, i) => (
-              <button key={label} aria-pressed={current === i} onClick={() => jump(i)}>
-                0{i + 1} {label}
+              <button
+                key={label}
+                aria-pressed={current === i}
+                onClick={() => jump(i)}
+                style={{ '--step': i, '--count': scenes.length } as CSSProperties}
+              >
+                <span>0{i + 1}</span> {label}
               </button>
             ))}
           </div>
