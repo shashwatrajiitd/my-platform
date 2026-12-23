@@ -1,0 +1,123 @@
+.invitation {
+  display: grid;
+  grid-template-columns: 45% 55%;
+  align-items: center;
+  min-height: min(84svh, 940px);
+  border-top: 1px solid var(--edge);
+  isolation: isolate;
+  position: relative;
+  overflow: clip;
+  padding-block: clamp(60px, 6vw, 110px);
+}
+.invitation::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  mask-image: linear-gradient(90deg, transparent, black 12%, black 88%, transparent);
+  background: radial-gradient(
+    ellipse 39% 59% at 72% 49%,
+    #a2461c 0%,
+    #48200f 39%,
+    #1a0d096b 72%,
+    transparent
+  );
+}
+.copy {
+  z-index: 1;
+}
+.status {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.status::before {
+  content: '';
+  width: 7px;
+  height: 7px;
+  background: var(--accent);
+  box-shadow: 0 0 14px var(--accent);
+  border-radius: 50%;
+}
+.copy h3 {
+  font-size: clamp(42px, min(5.1vw, 8.5svh), 92px);
+  line-height: 0.99;
+  letter-spacing: -0.06em;
+  text-wrap: balance;
+  margin: 0.36em 0;
+}
+.copy p {
+  max-width: 36ch;
+  color: #c6bebb;
+  font-size: clamp(16px, 1.34vw, 22px);
+  letter-spacing: -0.02em;
+  text-wrap: pretty;
+  margin-bottom: 28px;
+}
+.figure {
+  display: grid;
+  justify-items: center;
+  gap: clamp(34px, 6svh, 80px);
+}
+.page {
+  --fold: 1;
+  --ink: 0;
+  width: min(58%, 41svh);
+  overflow: visible;
+  transform: perspective(1300px) rotateX(-11deg) rotateY(-16deg) rotateZ(7deg);
+  user-select: none;
+  -webkit-user-select: none;
+  touch-action: pan-y pinch-zoom;
+  cursor: crosshair;
+}
+.page > * {
+  pointer-events: none;
+}
+.page:active {
+  cursor: grabbing;
+}
+.knot {
+  color: var(--accent);
+  opacity: calc(1 - var(--fold));
+}
+.stroke {
+  opacity: calc(var(--fold) * (1 - var(--fold)) * 2);
+}
+.hint {
+  opacity: calc(1 - var(--ink) * 3);
+}
+@media (max-width: 730px), (max-aspect-ratio: 4/5) and (max-width: 1050px) {
+  .invitation {
+    grid-template-columns: 1fr;
+    padding-block: 48px;
+    gap: 36px;
+  }
+  .invitation::before {
+    background: radial-gradient(ellipse 65% 37% at 50% 29%, #8d3e19, #38170e 48%, transparent);
+  }
+  .figure {
+    grid-row: 1;
+    gap: 30px;
+  }
+  .figure figcaption {
+    margin-inline: auto;
+  }
+  .page {
+    width: min(60%, 30svh);
+  }
+  .copy h3 {
+    font-size: clamp(34px, 9vw, 52px);
+  }
+  .copy a {
+    width: 100%;
+  }
+  .copy p {
+    margin-bottom: 20px;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .page {
+    scale: calc(1 + var(--ink) * 0.09);
+    transition: scale 0.26s var(--ease);
+  }
+}
